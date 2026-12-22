@@ -185,7 +185,7 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
     for rot, pal in AMENIDADES:
         h.append(_fila(rot, ["<b>Sí</b>" if any(sin_tildes(x) in sin_tildes(p["amenidades"]) for x in pal) else "<span style='color:#666'>Sin registro</span>" for p in P]))
     h.append("</tbody></table><p class='nota'>“Sin registro” significa que no tenemos el dato confirmado, no que el proyecto carezca de esa amenidad.</p>"
-             "<table style='background:#000;margin-top:11mm;break-inside:avoid'><tr><td style='border:0;padding:8mm;color:#fff'><h3 style='font-size:17pt'>Agenda tu asesoría gratis</h3><p>Visitamos juntos los proyectos que más te interesen.</p></td>"
+             "<table style='background:#000;margin-top:11mm;break-inside:avoid'><tr><td style='border:0;padding:8mm;color:#fff'><h3 style='font-size:17pt'>Agenda tu cita personalizada</h3><p>Visitamos juntos los proyectos que más te interesen.</p></td>"
              "<td style='border:0;padding:8mm;width:52mm;vertical-align:middle;text-align:right'><a href='https://monterreyskyline.com/solicitud-de-cita/' style='background:#eaa519;color:#000;text-decoration:none;padding:3mm 6mm;font:400 12pt Oswald'>Solicitar cita</a></td></tr></table>"
              "<p class='nota' style='margin-top:7mm'>Precios de lista en pesos mexicanos, registrados en las fechas indicadas en la comparativa. Precios, disponibilidad, fechas de entrega y esquemas de pago pueden cambiar y deben confirmarse antes de apartar. Imágenes ilustrativas de cada desarrollo.</p></div></div></body></html>")
     return HTML(string="".join(h), base_url=str(AQUI)).write_pdf()
