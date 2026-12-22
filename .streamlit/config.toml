@@ -1,10 +1,31 @@
-  [theme]
-  base = "light"
-  primaryColor = "#14275f"
-  backgroundColor = "#ffffff"
-  secondaryBackgroundColor = "#f3f7fd"
-  textColor = "#1c2540"
-  font = "sans serif"
-
-  [server]
-  headless = true
+[server]
+enableStaticServing = true
+maxUploadSize = 10
+[client]
+toolbarMode = "minimal"
+[theme]
+base = "light"
+primaryColor = "#B87A00"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F4"
+textColor = "#181818"
+font = "Roboto, sans-serif"
+headingFont = "Oswald, sans-serif"
+baseRadius = "none"
+headingFontWeights = 500
+[[theme.fontFaces]]
+family = "Oswald"
+url = "app/static/oswald-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Oswald"
+url = "app/static/oswald-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Roboto"
+url = "app/static/roboto-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Roboto"
+url = "app/static/roboto-latin-700-normal.woff2"
+weight = 700
