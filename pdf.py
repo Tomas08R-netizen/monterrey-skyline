@@ -32,8 +32,8 @@ tbody th { font-weight: 500; color: #555 } thead th { background: #000; color: #
 .foto { height: 38mm; background: #181818 center/cover no-repeat; color: #eaa519; font: 400 13pt/1.3 Oswald; text-align: center; padding-top: 15mm }
 .tarj { background: #f4f4f4; padding: 3mm; min-height: 27mm } .tarj h3 { font-size: 14pt; line-height: 1.2 }
 .cuatro .foto { height: 26mm; padding-top: 9mm } .cuatro td, .cuatro tbody th { padding-top: 1.5mm; padding-bottom: 1.5mm }
-.cont:has(.amen) { padding-bottom: 0 }
-.amen td, .amen tbody th { padding: .95mm 2.6mm; font-size: 9.2pt } .amen thead th { padding: 1.3mm 2.6mm }
+.cuatro .amen td { font-size: 8.8pt; line-height: 1.28 }
+.amen td, .amen tbody th, .cuatro .amen td, .cuatro .amen tbody th { padding: .95mm 2.6mm; font-size: 9.2pt } .amen thead th { padding: 1.3mm 2.6mm }
 .lista td { padding: 1.15mm 2.6mm } .lista .gr td { background: #eaa519; font: 500 11.5pt Oswald; break-after: avoid }
 """
 
@@ -177,14 +177,14 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
             h.append(f"<tr><td>{escape(' · '.join(x for x in (t, m['modelo']) if x) or 'Sin nombre')}</td><td>{recamaras(m)}</td><td>{banos(m)}</td><td>{_g(m['estacionamientos'])}</td><td class='d'>{_g(m['area_m2'])}</td><td class='d'>{pesos(_n(m['precio']))}</td><td class='d'>{pesos(_n(m['precio_m2'])) if m['precio_m2'] else '–'}</td></tr>")
     h.append("</tbody></table></div></div>")
 
-    h.append(sec("Amenidades", "Lo que tenemos registrado de cada proyecto.") + f"<table class='amen'>{cab.replace('width:24%', 'width:31%').replace('width:20%', 'width:27%')}<tbody>")
+    h.append(sec("Amenidades", "“Sin registro” significa que no tenemos el dato confirmado, no que el proyecto carezca de esa amenidad.") + ("<div class='cuatro'>" if k == 4 else "<div>") + f"<table class='amen'>{cab.replace('width:24%', 'width:31%').replace('width:20%', 'width:22%')}<tbody>")
     A = [amenidades.tiene(p["amenidades"]) for p in P]
     for rot, _, _ in amenidades.CATEGORIAS:
         if any(rot in a for a in A):
             h.append(_fila(rot, ["<b>Sí</b>" if rot in a else "<span style='color:#666'>Sin registro</span>" for a in A]))
     h.append(_fila("Lista completa", [escape(amenidades.lista(p["amenidades"])) or "Por confirmar" for p in P]))
-    h.append("</tbody></table><p class='nota'>“Sin registro” significa que no tenemos el dato confirmado, no que el proyecto carezca de esa amenidad.</p>"
+    h.append("</tbody></table>"
              "<table style='background:#000;margin-top:5mm;break-inside:avoid'><tr><td style='border:0;padding:5mm 8mm;color:#fff'><h3 style='font-size:17pt'>Agenda tu cita personalizada</h3><p>Visitamos juntos los proyectos que más te interesen.</p></td>"
              "<td style='border:0;padding:5mm 8mm;width:52mm;vertical-align:middle;text-align:right'><a href='https://monterreyskyline.com/solicitud-de-cita/' style='background:#eaa519;color:#000;text-decoration:none;padding:3mm 6mm;font:400 12pt Oswald'>Solicitar cita</a></td></tr></table>"
-             "<p class='nota' style='margin-top:4mm'>Precios de lista en pesos mexicanos, registrados en las fechas indicadas en la comparativa. Precios, disponibilidad, fechas de entrega y esquemas de pago pueden cambiar y deben confirmarse antes de apartar. Imágenes ilustrativas de cada desarrollo.</p></div></div></body></html>")
+             "<p class='nota' style='margin-top:4mm'>Precios de lista en pesos mexicanos, registrados en las fechas indicadas en la comparativa. Precios, disponibilidad, fechas de entrega y esquemas de pago pueden cambiar y deben confirmarse antes de apartar. Imágenes ilustrativas de cada desarrollo.</p></div></div></div></body></html>")
     return HTML(string="".join(h), base_url=str(AQUI)).write_pdf()
