@@ -184,7 +184,7 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
             h.append(_fila(rot, ["<b>Sí</b>" if rot in a else "<span style='color:#666'>Sin registro</span>" for a in A]))
     h.append(_fila("Lista completa", [escape(amenidades.lista(p["amenidades"])) or "Por confirmar" for p in P]))
     h.append("</tbody></table>"
-             "<table style='background:#000;margin-top:5mm;break-inside:avoid'><tr><td style='border:0;padding:5mm 8mm;color:#fff'><h3 style='font-size:17pt'>Agenda tu cita personalizada</h3><p>Visitamos juntos los proyectos que más te interesen.</p></td>"
+             "<table style='background:#000;margin-top:5mm;break-inside:avoid'><tr><td style='border:0;padding:5mm 8mm;color:#fff'><h3 style='font-size:17pt'>Agenda tu cita personalizada</h3><p>Visitamos juntos los proyectos que más te interesen.</p><p style='margin-top:1.5mm'>Podemos darte información amplia de cualquier otro proyecto de departamentos nuevos ubicados en la zona metropolitana de Monterrey.</p></td>"
              "<td style='border:0;padding:5mm 8mm;width:52mm;vertical-align:middle;text-align:right'><a href='https://monterreyskyline.com/solicitud-de-cita/' style='background:#eaa519;color:#000;text-decoration:none;padding:3mm 6mm;font:400 12pt Oswald'>Solicitar cita</a></td></tr></table>"
              "<p class='nota' style='margin-top:4mm'>Precios de lista en pesos mexicanos, registrados en las fechas indicadas en la comparativa. Precios, disponibilidad, fechas de entrega y esquemas de pago pueden cambiar y deben confirmarse antes de apartar. Imágenes ilustrativas de cada desarrollo.</p></div></div></div></body></html>")
     return HTML(string="".join(h), base_url=str(AQUI)).write_pdf()
