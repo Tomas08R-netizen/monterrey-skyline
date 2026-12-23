@@ -60,6 +60,12 @@ def banos(m):
     return "–" if c is None else f"{c} y ½" if h else str(c)
 
 
+def estacionamientos(m):
+    if m.get("estacionamientos") is None and "estacionamiento: flex" in (m.get("revisar") or "").lower():
+        return "Flex"
+    return _g(m.get("estacionamientos"))
+
+
 def recamaras(m):
     return "Loft" if m.get("es_loft") else _g(m.get("recamaras"))
 
@@ -162,7 +168,7 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
     pm = [_n(m["precio_m2"]) for m in D]
     pc = lambda i, j: f"{es[i][j] / float(D[i]['precio']) * 100:.0f}%"
     h.append(sec("Un modelo de cada proyecto", "Los modelos elegidos para esta comparativa.") + f"<table>{cab}<tbody>")
-    h.append(_fila("Modelo", [escape(m["modelo"] or "Sin nombre") for m in D]) + _fila("Superficie", [f"{_g(m['area_m2'])} m²" for m in D]) + _fila("Recámaras", [recamaras(m) for m in D]) + _fila("Baños", [banos(m) for m in D]) + _fila("Estacionamientos", [_g(m["estacionamientos"]) for m in D]))
+    h.append(_fila("Modelo", [escape(m["modelo"] or "Sin nombre") for m in D]) + _fila("Superficie", [f"{_g(m['area_m2'])} m²" for m in D]) + _fila("Recámaras", [recamaras(m) for m in D]) + _fila("Baños", [banos(m) for m in D]) + _fila("Estacionamientos", [estacionamientos(m) for m in D]))
     h.append(_fila("Precio de lista", [pesos(_n(m["precio"])) for m in D], _menor([_n(m["precio"]) for m in D])))
     h.append(_fila("Enganche", [f"{pesos(e[0])} ({pc(i, 0)})" if e[0] is not None else "Por confirmar" for i, e in enumerate(es)]) + _fila("Mensualidades", [f"{e[1]} pagos de {pesos(e[2])}" if e[1] else "Por confirmar" for e in es]) + _fila("Pago a la entrega", [f"{pesos(e[3])} ({pc(i, 3)})" if e[3] is not None else "Por confirmar" for i, e in enumerate(es)]))
     h.append(_fila("Mantenimiento mensual", [pesos(_n(m["mantenimiento_mensual"])) for m in D]) + _fila("Escrituración estimada", [pesos(_n(m["escrituracion"])) for m in D]) + "</tbody></table>")
@@ -177,7 +183,7 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
         h.append(f"<tr class='gr'><td colspan='7'>{n}</td></tr>")
         for m in con_precio(s["modelos"]):
             t = m["torre"] if m["torre"] and sin_tildes(m["torre"]) != sin_tildes(s["proyecto"]["nombre"]) else None
-            h.append(f"<tr><td>{escape(' · '.join(x for x in (t, m['modelo']) if x) or 'Sin nombre')}</td><td>{recamaras(m)}</td><td>{banos(m)}</td><td>{_g(m['estacionamientos'])}</td><td class='d'>{_g(m['area_m2'])}</td><td class='d'>{pesos(_n(m['precio']))}</td><td class='d'>{pesos(_n(m['precio_m2'])) if m['precio_m2'] else '–'}</td></tr>")
+            h.append(f"<tr><td>{escape(' · '.join(x for x in (t, m['modelo']) if x) or 'Sin nombre')}</td><td>{recamaras(m)}</td><td>{banos(m)}</td><td>{estacionamientos(m)}</td><td class='d'>{_g(m['area_m2'])}</td><td class='d'>{pesos(_n(m['precio']))}</td><td class='d'>{pesos(_n(m['precio_m2'])) if m['precio_m2'] else '–'}</td></tr>")
     h.append("</tbody></table></div></div>")
 
     h.append(sec("Amenidades", "“Sin registro” significa que no tenemos el dato confirmado, no que el proyecto carezca de esa amenidad.") + ("<div class='cuatro'>" if k == 4 else "<div>") + f"<table class='amen'>{cab.replace('width:24%', 'width:31%').replace('width:20%', 'width:22%')}<tbody>")
