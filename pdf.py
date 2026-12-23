@@ -86,10 +86,13 @@ def resumen(modelos):
 
 
 def esquema(m):
-    """Enganche, mensualidades y entrega, solo si juntos suman el precio."""
+    """Enganche, número de pagos, mensualidad y entrega. Lo que falta va en None; si las partes no cuadran con el precio, no se muestra nada."""
     e, n, x, f, p = _n(m["enganche"]), m["mensualidades"], _n(m["mensualidad"]), _n(m["pago_entrega"]), _n(m["precio"])
-    if None in (e, n, x, f) or not n or abs(e + n * x + f - p) > p * .011:
-        return None
+    if not n or x is None:
+        n = x = None
+    suma, completo = sum(v for v in (e, n and n * x, f) if v), None not in (e, n, f)
+    if suma > p * 1.011 or (completo and suma < p * .989):
+        return None, None, None, None
     return e, n, x, f
 
 
@@ -161,7 +164,7 @@ def generar(seleccion, cliente="", telefono="811-731-3711", correo="mm@monterrey
     h.append(sec("Un modelo de cada proyecto", "Los modelos elegidos para esta comparativa.") + f"<table>{cab}<tbody>")
     h.append(_fila("Modelo", [escape(m["modelo"] or "Sin nombre") for m in D]) + _fila("Superficie", [f"{_g(m['area_m2'])} m²" for m in D]) + _fila("Recámaras", [recamaras(m) for m in D]) + _fila("Baños", [banos(m) for m in D]) + _fila("Estacionamientos", [_g(m["estacionamientos"]) for m in D]))
     h.append(_fila("Precio de lista", [pesos(_n(m["precio"])) for m in D], _menor([_n(m["precio"]) for m in D])))
-    h.append(_fila("Enganche", [f"{pesos(e[0])} ({pc(i, 0)})" if e else "Por confirmar" for i, e in enumerate(es)]) + _fila("Mensualidades", [f"{e[1]} pagos de {pesos(e[2])}" if e else "Por confirmar" for e in es]) + _fila("Pago a la entrega", [f"{pesos(e[3])} ({pc(i, 3)})" if e else "Por confirmar" for i, e in enumerate(es)]))
+    h.append(_fila("Enganche", [f"{pesos(e[0])} ({pc(i, 0)})" if e[0] is not None else "Por confirmar" for i, e in enumerate(es)]) + _fila("Mensualidades", [f"{e[1]} pagos de {pesos(e[2])}" if e[1] else "Por confirmar" for e in es]) + _fila("Pago a la entrega", [f"{pesos(e[3])} ({pc(i, 3)})" if e[3] is not None else "Por confirmar" for i, e in enumerate(es)]))
     h.append(_fila("Mantenimiento mensual", [pesos(_n(m["mantenimiento_mensual"])) for m in D]) + _fila("Escrituración estimada", [pesos(_n(m["escrituracion"])) for m in D]) + "</tbody></table>")
     if all(pm):
         h.append("<h3 style='font-size:15pt;margin:8mm 0 3mm'>Precio por m² de estos modelos</h3>")
